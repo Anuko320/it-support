@@ -1,0 +1,9 @@
+<h1>Заявки</h1>
+<a href="{% url 'ticket_create' %}">Новая заявка</a>
+<ul>
+  {% for t in tickets %}
+    <li>{{ t.title }} — {{ t.get_priority_display }} — {{ t.get_status_display }}</li>
+  {% empty %}
+    <li>Заявок пока нет</li>
+  {% endfor %}
+</ul>
