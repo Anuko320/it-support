@@ -1,9 +1,25 @@
-<h1>Заявки</h1>
-<a href="{% url 'ticket_create' %}">Новая заявка</a>
-<ul>
+{% extends "tickets/base.html" %}
+
+{% block title %}Заявки{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>Заявки</h1>
+  </div>
+
   {% for t in tickets %}
-    <li>{{ t.title }} — {{ t.get_priority_display }} — {{ t.get_status_display }}</li>
+    <div class="card ticket">
+      <div>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.description|truncatechars:140 }}</p>
+        <div class="ticket-date">{{ t.created_at|date:"d.m.Y H:i" }}</div>
+      </div>
+      <div class="badges">
+        <span class="badge status-{{ t.status }}">{{ t.get_status_display }}</span>
+        <span class="badge prio-{{ t.priority }}">{{ t.get_priority_display }}</span>
+      </div>
+    </div>
   {% empty %}
-    <li>Заявок пока нет</li>
+    <div class="card empty">Заявок пока нет. Создайте первую!</div>
   {% endfor %}
-</ul>
+{% endblock %}
