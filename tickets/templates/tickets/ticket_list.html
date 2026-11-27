@@ -1,25 +1,36 @@
 {% extends "tickets/base.html" %}
 
-{% block title %}Заявки{% endblock %}
+{% block title %}Зарегистрированные заявки{% endblock %}
 
 {% block content %}
-  <div class="page-head">
-    <h1>Заявки</h1>
-  </div>
+  <div class="card table-card">
+    <h1>Список зарегистрированных заявок</h1>
 
-  {% for t in tickets %}
-    <div class="card ticket">
-      <div>
-        <h3>{{ t.title }}</h3>
-        <p>{{ t.description|truncatechars:140 }}</p>
-        <div class="ticket-date">{{ t.created_at|date:"d.m.Y H:i" }}</div>
-      </div>
-      <div class="badges">
-        <span class="badge status-{{ t.status }}">{{ t.get_status_display }}</span>
-        <span class="badge prio-{{ t.priority }}">{{ t.get_priority_display }}</span>
-      </div>
-    </div>
-  {% empty %}
-    <div class="card empty">Заявок пока нет. Создайте первую!</div>
-  {% endfor %}
+    {% if tickets %}
+      <table class="tickets-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Тема</th>
+            <th>Описание</th>
+            <th>Приоритет</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tickets %}
+            <tr>
+              <td>#{{ t.id }}</td>
+              <td><strong>{{ t.title }}</strong></td>
+              <td>{{ t.description|truncatechars:120 }}</td>
+              <td>{{ t.get_priority_display }}</td>
+              <td><span class="badge status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">Заявок пока нет.</p>
+    {% endif %}
+  </div>
 {% endblock %}
